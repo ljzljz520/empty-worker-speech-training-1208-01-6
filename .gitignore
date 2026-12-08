@@ -23,3 +23,6 @@ __pycache__/
 *.log
 .env
 .env.*
+
+# Generated WAV corpus from the default voicebatch data directory
+/voice_data/

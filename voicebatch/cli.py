@@ -113,6 +113,15 @@ def cmd_gui(args) -> int:
     return gui.main(_data_dir(args))
 
 
+def cmd_studio(args) -> int:
+    from .studio.cli import main as studio_main
+
+    studio_args = list(getattr(args, "studio_args", []) or [])
+    if studio_args and studio_args[0] == "--":
+        studio_args = studio_args[1:]
+    return studio_main(studio_args)
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="voicebatch", description=__doc__)
     p.add_argument("--data-dir", default="./voice_data")
@@ -148,6 +157,13 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("gui", help="launch the batch viewer window").set_defaults(
         func=cmd_gui
     )
+
+    st = sub.add_parser(
+        "studio",
+        help="录音棚检修单系统：盲测/扫描/试听/派修撤单/面板/门禁（参数原样转发）",
+    )
+    st.add_argument("studio_args", nargs=argparse.REMAINDER, help=argparse.SUPPRESS)
+    st.set_defaults(func=cmd_studio)
     return p
 
 

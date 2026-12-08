@@ -1,6 +1,6 @@
 """Two-seat voice batch viewer: shared ordered corpus, masked-batch training."""
 
-__all__ = ["corpus", "model", "trainer", "audio", "orchestrator", "cli"]
+__all__ = ["corpus", "model", "trainer", "audio", "orchestrator", "cli", "studio"]
 
 N_CLASSES = 8
 N_FEATURES = 4

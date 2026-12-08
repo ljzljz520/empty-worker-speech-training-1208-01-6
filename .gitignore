@@ -26,3 +26,7 @@ __pycache__/
 
 # Generated WAV corpus from the default voicebatch data directory
 /voice_data/
+
+# Generated recording-studio reports and per-ticket audition clips
+/studio_report.json
+**/audition/*-T[0-9]*_audition.wav
